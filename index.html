@@ -122,7 +122,7 @@
           const scheduled=tx.schedule===SCHEDULE;
           const validReward=scheduled?Math.abs(Number(tx.amount)-expected)<1e-9:Number(tx.amount)===1;
           if(!validReward||!tx.to)throw Error('非法增量 coinbase 奖励');
-          const toKey=resolveAddress(tx.to);
+          const toKey=rezecveAddress(tx.to);
           balances[toKey]=(balances[toKey]||0n)+toUnits(tx.amount);
           minedBefore++;
           continue;
@@ -134,7 +134,7 @@
         if(tx.publicKey){const expected=await address(pub);if(tx.from!==expected&&(!id||tx.from!==id.address))throw Error('增量地址与公钥不匹配')}
         const valid=pqc.ml_dsa44.verify(unb64(tx.signature),enc.encode(message(tx)),unb64(pub));
         if(!valid)throw Error('增量交易签名验证失败');
-        const from=resolveAddress(tx.from),to=resolveAddress(tx.to);
+        const from=rezecveAddress(tx.from),to=rezecveAddress(tx.to);
         const txUnits=toUnits(tx.amount);
         const feeUnits=tx.fee===undefined?0n:toUnits(tx.fee);
         if(feeUnits!==0n)throw Error('当前协议不强制手续费');
